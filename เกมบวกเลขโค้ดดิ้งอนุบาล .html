@@ -1,0 +1,1216 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Race Kids Deluxe Farm Edition</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Arial',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:
+linear-gradient(
+to bottom,
+#8fdcff 0%,
+#c8f0ff 45%,
+#8ee07f 45%,
+#6dcc5c 100%
+);
+}
+
+/* ท้องฟ้า */
+.sky{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+/* เมฆ */
+.cloud{
+position:absolute;
+font-size:70px;
+animation:cloudMove 35s linear infinite;
+}
+
+@keyframes cloudMove{
+from{
+left:-150px;
+}
+to{
+left:110%;
+}
+}
+
+/* ผีเสื้อ */
+.butterfly{
+position:absolute;
+font-size:35px;
+animation:fly 12s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateX(0) translateY(0);
+}
+50%{
+transform:translateX(300px) translateY(-60px);
+}
+100%{
+transform:translateX(600px) translateY(0);
+}
+}
+
+/* ดอกไม้ */
+.flower{
+position:absolute;
+font-size:35px;
+}
+
+/* กล่องทีม */
+.team-panel{
+position:absolute;
+top:10px;
+width:42%;
+background:rgba(255,255,255,.9);
+border-radius:20px;
+padding:10px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+#rabbitPanel{
+left:10px;
+}
+
+#frogPanel{
+right:10px;
+}
+
+.team-name{
+font-size:28px;
+font-weight:bold;
+}
+
+.score{
+font-size:24px;
+color:#ff9800;
+}
+
+/* สนามแข่ง */
+#raceArea{
+position:absolute;
+top:190px;
+width:100%;
+height:200px;
+}
+
+/* เส้นชัย */
+#castle{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+top:20px;
+font-size:90px;
+}
+
+/* ช่องเดิน */
+.track{
+position:absolute;
+top:90px;
+width:42%;
+display:flex;
+gap:4px;
+}
+
+#rabbitTrack{
+left:20px;
+}
+
+#frogTrack{
+right:20px;
+flex-direction:row-reverse;
+}
+
+.cell{
+height:35px;
+flex:1;
+border-radius:10px;
+}
+
+/* สีรุ้ง */
+.c1{background:#ffb6c1;}
+.c2{background:#87cefa;}
+.c3{background:#fff176;}
+.c4{background:#98fb98;}
+.c5{background:#dda0dd;}
+.c6{background:#ffcc80;}
+.c7{background:#b39ddb;}
+
+/* ตัวละคร */
+.runner{
+position:absolute;
+top:20px;
+font-size:65px;
+transition:.4s;
+}
+
+#rabbit{
+left:20px;
+}
+
+#frog{
+right:20px;
+}
+
+.jump{
+transform:translateY(-15px);
+}
+
+/* กล่องโจทย์ */
+.quizBox{
+position:absolute;
+bottom:20px;
+width:42%;
+background:white;
+border-radius:20px;
+padding:12px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+#rabbitQuiz{
+left:10px;
+}
+
+#frogQuiz{
+right:10px;
+}
+
+.question{
+font-size:38px;
+margin-bottom:10px;
+}
+
+/* ตัวเลือก */
+.choice{
+display:inline-block;
+padding:12px 18px;
+margin:5px;
+font-size:24px;
+background:#ffd966;
+border-radius:12px;
+cursor:pointer;
+transition:.2s;
+}
+
+.choice:hover{
+transform:scale(1.1);
+}
+
+/* ดาว */
+.star{
+position:absolute;
+font-size:35px;
+animation:starRise 1s forwards;
+}
+
+@keyframes starRise{
+to{
+transform:translateY(-80px);
+opacity:0;
+}
+}
+
+/* หน้าจอผู้ชนะ */
+#winnerScreen{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+z-index:999;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+}
+
+#winnerText{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.firework{
+font-size:60px;
+animation:boom 1s infinite;
+}
+
+@keyframes boom{
+50%{
+transform:scale(1.4);
+}
+}
+
+#restartBtn{
+padding:12px 25px;
+font-size:24px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+
+<div class="cloud" style="top:20px;">☁️</div>
+<div class="cloud" style="top:100px;animation-delay:-12s;">☁️</div>
+
+<div class="butterfly" style="top:160px;left:20px;">🦋</div>
+
+<div class="flower" style="bottom:40px;left:5%;">🌸</div>
+<div class="flower" style="bottom:80px;left:15%;">🌼</div>
+<div class="flower" style="bottom:50px;left:30%;">🌷</div>
+<div class="flower" style="bottom:70px;right:15%;">🌻</div>
+<div class="flower" style="bottom:40px;right:5%;">🌹</div>
+
+</div>
+
+<div id="rabbitPanel" class="team-panel">
+<div class="team-name">🐰 Rabbit Stars</div>
+<div class="score">
+⭐ <span id="rabbitScore">0</span>
+</div>
+</div>
+
+<div id="frogPanel" class="team-panel">
+<div class="team-name">🐸 Frog Heroes</div>
+<div class="score">
+⭐ <span id="frogScore">0</span>
+</div>
+</div>
+
+<div id="raceArea">
+
+<div id="castle">🏰</div>
+
+<div id="rabbit" class="runner">🐰</div>
+<div id="frog" class="runner">🐸</div>
+
+<div id="rabbitTrack" class="track">
+<div class="cell c1"></div>
+<div class="cell c2"></div>
+<div class="cell c3"></div>
+<div class="cell c4"></div>
+<div class="cell c5"></div>
+<div class="cell c6"></div>
+<div class="cell c7"></div>
+</div>
+
+<div id="frogTrack" class="track">
+<div class="cell c7"></div>
+<div class="cell c6"></div>
+<div class="cell c5"></div>
+<div class="cell c4"></div>
+<div class="cell c3"></div>
+<div class="cell c2"></div>
+<div class="cell c1"></div>
+</div>
+
+</div>
+
+<div id="rabbitQuiz" class="quizBox">
+<div id="rabbitQuestion" class="question"></div>
+<div id="rabbitChoices"></div>
+</div>
+
+<div id="frogQuiz" class="quizBox">
+<div id="frogQuestion" class="question"></div>
+<div id="frogChoices"></div>
+</div>
+
+<div id="winnerScreen">
+<div class="firework">🎆🎇🎆</div>
+<div id="winnerText"></div>
+<button id="restartBtn">
+เล่นอีกครั้ง
+</button>
+</div>
+```
+<script>
+
+// =====================
+// ตัวแปรเกม
+// =====================
+
+let rabbitPos = 0;
+let frogPos = 0;
+
+let rabbitAnswer = 0;
+let frogAnswer = 0;
+
+const finishLine = 7;
+
+// =====================
+// เสียง
+// =====================
+
+function playTone(freq,time=0.2){
+
+const audio =
+new (window.AudioContext ||
+window.webkitAudioContext)();
+
+const osc = audio.createOscillator();
+const gain = audio.createGain();
+
+osc.frequency.value = freq;
+
+osc.connect(gain);
+gain.connect(audio.destination);
+
+osc.start();
+
+gain.gain.exponentialRampToValueAtTime(
+0.0001,
+audio.currentTime + time
+);
+
+osc.stop(audio.currentTime + time);
+
+}
+
+// =====================
+// ดาวลอย
+// =====================
+
+function showStar(x,y){
+
+const star =
+document.createElement("div");
+
+star.className = "star";
+star.innerHTML = "⭐";
+
+star.style.left = x + "px";
+star.style.top = y + "px";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},1000);
+
+}
+
+// =====================
+// สุ่มโจทย์
+// =====================
+
+function createQuestions(){
+
+const operator =
+Math.random() < 0.5 ? "+" : "-";
+
+createSideQuestion(
+"rabbit",
+operator
+);
+
+createSideQuestion(
+"frog",
+operator
+);
+
+}
+
+// =====================
+// สร้างโจทย์ทีม
+// =====================
+
+function createSideQuestion(team,operator){
+
+let a,b,answer;
+
+if(operator === "+"){
+
+a =
+Math.floor(Math.random()*9)+1;
+
+b =
+Math.floor(Math.random()*9)+1;
+
+answer = a+b;
+
+}else{
+
+a =
+Math.floor(Math.random()*9)+1;
+
+b =
+Math.floor(Math.random()*(a+1));
+
+answer = a-b;
+
+}
+
+if(team==="rabbit"){
+rabbitAnswer = answer;
+}else{
+frogAnswer = answer;
+}
+
+const choices = [answer];
+
+while(choices.length < 4){
+
+let fake =
+answer +
+Math.floor(Math.random()*7)-3;
+
+if(fake < 0){
+fake = 0;
+}
+
+if(!choices.includes(fake)){
+choices.push(fake);
+}
+
+}
+
+choices.sort(
+()=>Math.random()-0.5
+);
+
+renderQuestion(
+team,
+a,
+b,
+operator,
+choices
+);
+
+}
+
+// =====================
+// แสดงโจทย์
+// =====================
+
+function renderQuestion(
+team,
+a,
+b,
+operator,
+choices
+){
+
+const q =
+document.getElementById(
+team==="rabbit"
+?
+"rabbitQuestion"
+:
+"frogQuestion"
+);
+
+const c =
+document.getElementById(
+team==="rabbit"
+?
+"rabbitChoices"
+:
+"frogChoices"
+);
+
+q.innerHTML =
+`${a} ${operator} ${b} = ?`;
+
+let html = "";
+
+choices.forEach(value=>{
+
+html +=
+`
+<div class="choice"
+onclick="selectAnswer(
+'${team}',
+${value}
+)">
+${value}
+</div>
+`;
+
+});
+
+c.innerHTML = html;
+
+}
+
+// =====================
+// ตอบคำถาม
+// =====================
+
+function selectAnswer(
+team,
+value
+){
+
+if(team==="rabbit"){
+
+if(value===rabbitAnswer){
+
+rabbitPos++;
+
+document
+.getElementById(
+"rabbitScore"
+)
+.innerText =
+rabbitPos;
+
+moveRabbit();
+
+playTone(800);
+
+showStar(
+150,
+220
+);
+
+}else{
+
+playTone(200);
+
+}
+
+}else{
+
+if(value===frogAnswer){
+
+frogPos++;
+
+document
+.getElementById(
+"frogScore"
+)
+.innerText =
+frogPos;
+
+moveFrog();
+
+playTone(800);
+
+showStar(
+window.innerWidth-180,
+220
+);
+
+}else{
+
+playTone(200);
+
+}
+
+}
+
+checkWinner();
+
+if(
+rabbitPos < finishLine &&
+frogPos < finishLine
+){
+createQuestions();
+}
+
+}
+
+// =====================
+// เดินกระต่าย
+// =====================
+
+function moveRabbit(){
+
+const rabbit =
+document.getElementById(
+"rabbit"
+);
+
+rabbit.style.left =
+(20 + rabbitPos*55)
++ "px";
+
+rabbit.classList.add(
+"jump"
+);
+
+setTimeout(()=>{
+
+rabbit.classList.remove(
+"jump"
+);
+
+},300);
+
+}
+
+// =====================
+// เดินกบ
+// =====================
+
+function moveFrog(){
+
+const frog =
+document.getElementById(
+"frog"
+);
+
+frog.style.right =
+(20 + frogPos*55)
++ "px";
+
+frog.classList.add(
+"jump"
+);
+
+setTimeout(()=>{
+
+frog.classList.remove(
+"jump"
+);
+
+},300);
+
+}
+
+// =====================
+// ตรวจผู้ชนะ
+// =====================
+
+function checkWinner(){
+
+if(rabbitPos >= finishLine){
+
+showWinner(
+"🏆 Rabbit Stars ชนะ! 🐰"
+);
+
+}
+
+if(frogPos >= finishLine){
+
+showWinner(
+"🏆 Frog Heroes ชนะ! 🐸"
+);
+
+}
+
+}
+
+// =====================
+// แสดงผู้ชนะ
+// =====================
+
+function showWinner(text){
+
+document
+.getElementById(
+"winnerScreen"
+)
+.style.display =
+"flex";
+
+document
+.getElementById(
+"winnerText"
+)
+.innerHTML =
+text;
+
+playTone(
+1000,
+0.5
+);
+
+}
+
+// =====================
+// เล่นใหม่
+// =====================
+
+document
+.getElementById(
+"restartBtn"
+)
+.addEventListener(
+"click",
+()=>{
+location.reload();
+}
+);
+
+// =====================
+// เริ่มเกม
+// =====================
+
+createQuestions();
+
+</script>
+
+</body>
+</html>
+<!-- เพิ่มสายรุ้ง -->
+<div id="rainbow">🌈</div>
+
+<style>
+#rainbow{
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:120px;
+pointer-events:none;
+}
+</style>
+// =====================
+// เพลงพื้นหลังง่ายๆ
+// =====================
+
+let bgmInterval;
+
+function startBackgroundMusic(){
+
+bgmInterval = setInterval(()=>{
+
+playTone(523,0.12);
+
+setTimeout(()=>{
+playTone(659,0.12);
+},200);
+
+setTimeout(()=>{
+playTone(784,0.12);
+},400);
+
+},1800);
+
+}
+
+startBackgroundMusic();
+
+
+// =====================
+// พลุ
+// =====================
+
+function launchFireworks(){
+
+for(let i=0;i<30;i++){
+
+const fire =
+document.createElement("div");
+
+fire.innerHTML = "🎆";
+
+fire.style.position="fixed";
+fire.style.left=
+Math.random()*window.innerWidth+"px";
+
+fire.style.top=
+Math.random()*window.innerHeight+"px";
+
+fire.style.fontSize=
+(30+Math.random()*40)+"px";
+
+document.body.appendChild(fire);
+
+setTimeout(()=>{
+fire.remove();
+},2500);
+
+}
+
+}
+
+
+// =====================
+// ดาวกระจายทั่วจอ
+// =====================
+
+function sparkleStars(){
+
+for(let i=0;i<20;i++){
+
+const star =
+document.createElement("div");
+
+star.innerHTML="⭐";
+
+star.style.position="fixed";
+
+star.style.left=
+Math.random()*window.innerWidth+"px";
+
+star.style.top=
+Math.random()*window.innerHeight+"px";
+
+star.style.fontSize="35px";
+
+star.className="star";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},1000);
+
+}
+
+}
+
+
+// =====================
+// แก้ฟังก์ชันชนะ
+// =====================
+
+function showWinner(text){
+
+document
+.getElementById(
+"winnerScreen"
+)
+.style.display="flex";
+
+document
+.getElementById(
+"winnerText"
+)
+.innerHTML=text;
+
+launchFireworks();
+
+sparkleStars();
+
+playTone(1000,0.5);
+
+}
+// =====================
+// ผีเสื้อเพิ่มหลายตัว
+// =====================
+
+function createButterflies(){
+
+for(let i=0;i<5;i++){
+
+const b =
+document.createElement("div");
+
+b.innerHTML="🦋";
+
+b.style.position="absolute";
+b.style.left=
+Math.random()*window.innerWidth+"px";
+
+b.style.top=
+(100+Math.random()*250)+"px";
+
+b.style.fontSize="35px";
+
+b.animate([
+{
+transform:"translateX(0px)"
+},
+{
+transform:"translateX(300px) translateY(-50px)"
+},
+{
+transform:"translateX(600px)"
+}
+],
+{
+duration:12000,
+iterations:Infinity
+});
+
+document.body.appendChild(b);
+
+}
+
+}
+
+createButterflies();
+
+
+// =====================
+// ดอกไม้สุ่มทั่วสนาม
+// =====================
+
+function createFlowers(){
+
+const flowers =
+["🌸","🌼","🌷","🌻","🌹"];
+
+for(let i=0;i<25;i++){
+
+const f =
+document.createElement("div");
+
+f.innerHTML =
+flowers[
+Math.floor(
+Math.random()*flowers.length
+)
+];
+
+f.style.position="absolute";
+
+f.style.left=
+Math.random()*window.innerWidth+"px";
+
+f.style.bottom=
+Math.random()*120+"px";
+
+f.style.fontSize=
+(20+Math.random()*20)+"px";
+
+document.body.appendChild(f);
+
+}
+
+}
+
+createFlowers();
+
+
+// =====================
+// เมฆหลายก้อน
+// =====================
+
+function createClouds(){
+
+for(let i=0;i<8;i++){
+
+const cloud =
+document.createElement("div");
+
+cloud.innerHTML="☁️";
+
+cloud.style.position="absolute";
+
+cloud.style.left=
+(-200*Math.random())+"px";
+
+cloud.style.top=
+(20+Math.random()*150)+"px";
+
+cloud.style.fontSize=
+(40+Math.random()*50)+"px";
+
+cloud.animate([
+{
+transform:"translateX(0px)"
+},
+{
+transform:"translateX("+
+(window.innerWidth+400)
++"px)"
+}
+],
+{
+duration:
+25000+
+Math.random()*15000,
+iterations:Infinity
+});
+
+document.body.appendChild(cloud);
+
+}
+
+}
+
+createClouds();
+
+
+// =====================
+// เอฟเฟกต์ตัวละครเด้ง
+// =====================
+
+function bounceCharacter(id){
+
+const el =
+document.getElementById(id);
+
+el.animate([
+{
+transform:"translateY(0px)"
+},
+{
+transform:"translateY(-20px)"
+},
+{
+transform:"translateY(0px)"
+}
+],
+{
+duration:300
+});
+
+}
+function moveRabbit(){
+
+const rabbit =
+document.getElementById("rabbit");
+
+rabbit.style.left =
+(20 + rabbitPos*55) + "px";
+
+bounceCharacter("rabbit");
+
+}
+function moveFrog(){
+
+const frog =
+document.getElementById("frog");
+
+frog.style.right =
+(20 + frogPos*55) + "px";
+
+bounceCharacter("frog");
+
+}
+function rainStars(){
+
+for(let i=0;i<50;i++){
+
+const star =
+document.createElement("div");
+
+star.innerHTML="⭐";
+
+star.style.position="fixed";
+
+star.style.left=
+Math.random()*window.innerWidth+"px";
+
+star.style.top="-50px";
+
+star.style.fontSize="30px";
+
+document.body.appendChild(star);
+
+star.animate([
+{
+transform:"translateY(0px)"
+},
+{
+transform:
+"translateY("+
+(window.innerHeight+100)
++"px)"
+}
+],
+{
+duration:
+2000+
+Math.random()*2000
+});
+
+setTimeout(()=>{
+star.remove();
+},4000);
+
+}
+
+}
+rainStars();
+launchFireworks();
+sparkleStars();
+/* ดวงอาทิตย์ยิ้ม */
+#sun{
+position:absolute;
+top:20px;
+right:40px;
+font-size:90px;
+animation:sunSpin 12s linear infinite;
+}
+
+@keyframes sunSpin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* ผึ้งบิน */
+.bee{
+position:absolute;
+font-size:28px;
+animation:beeFly 10s linear infinite;
+}
+
+@keyframes beeFly{
+0%{left:-50px;top:180px;}
+25%{top:130px;}
+50%{top:200px;}
+75%{top:140px;}
+100%{left:110%;top:180px;}
+}
+
+/* ตัวละครเด้ง */
+.runner{
+filter:drop-shadow(0 5px 5px rgba(0,0,0,.2));
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+/* ช่องเรืองแสง */
+.cell{
+box-shadow:0 0 10px rgba(255,255,255,.8);
+}<div id="sun">☀️</div>
+
+<div class="bee" style="animation-delay:0s;">🐝</div>
+<div class="bee" style="animation-delay:-4s;">🐝</div>
+<div class="bee" style="animation-delay:-7s;">🐝</div>function confetti(){
+
+for(let i=0;i<25;i++){
+
+const c=document.createElement("div");
+
+c.innerHTML=["🎉","⭐","✨","🌟"][Math.floor(Math.random()*4)];
+
+c.style.position="fixed";
+c.style.left=Math.random()*window.innerWidth+"px";
+c.style.top=Math.random()*window.innerHeight+"px";
+c.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},1500);
+
+}
+
+}
